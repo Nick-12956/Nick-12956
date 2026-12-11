@@ -1,0 +1,23 @@
+name: Update README
+
+on:
+  schedule:
+    # Runs once every day at midnight UTC
+    - cron: '0 0 * * *'
+  # Allows manual triggering from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jamesgeorge007/github-activity-readme@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          COMMIT_NAME: "Nick-12956"
+          COMMIT_EMAIL: "nikhil12956@gmail.com"
